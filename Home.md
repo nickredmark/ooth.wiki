@@ -226,6 +226,23 @@ ooth.use('profile', oothProfile({
     },
 }))
 ```
+### Managing user roles
+
+```js
+const oothRoles = require('ooth-roles')
+ooth.use('roles', oothRoles())
+```
+Only users with the role `admin` can set roles, so you need to bootstrap the system by setting a role manually, e.g. with mongodb:
+
+```js
+db.collection('users').update({
+  _id: ObjectId('XXX'),
+}, {
+  $set: {
+    roles: ['admin'],
+  }
+})
+```
 
 ### Start Ooth
 
@@ -526,6 +543,17 @@ await oothClient.method('profile', 'update', {
   lastName: 'Smith',
   age: 20,
 }
+```
+
+#### Managing user roles
+
+With `ooth-roles` set up on the server. You need to have the role 'admin' to be able to do it:
+
+```js
+await oothClient.method('roles', 'set', {
+  userId: 'XXX',
+  roles: ['editor', 'author'], // will overwrite all previous roles the user had
+})
 ```
 
 ### React
