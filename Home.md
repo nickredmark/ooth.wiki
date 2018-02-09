@@ -67,6 +67,8 @@ app.options(corsMiddleware)
 
 ### Ooth
 
+If ooth is *integrated* in your API, initialize it like this:
+
 ```js
 const Ooth = require('ooth')
 const ooth = new Ooth({
@@ -74,6 +76,9 @@ const ooth = new Ooth({
     path: '/auth',
 })
 ```
+
+otherwise initialize it like this:
+
 
 `sharedSecret` can be any long randomly generated string. When using ooth as standalone, this needs to be shared with the API that receives and has to decode the Ooth-generated JWT.
 
