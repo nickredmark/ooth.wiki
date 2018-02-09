@@ -202,6 +202,31 @@ ooth.use('google', oothGoogle({
 }))
 ```
 
+#### Setting Profile Data
+
+The `ooth-profile` package is not there to log in or register, but to simply define some user fields that the user can set.
+
+```js
+const oothProfile = require('ooth-profile')
+ooth.use('profile', oothProfile({
+  fields: {
+    firstName: {
+    },
+    lastName: {
+    },
+    age: {
+      validate(value, user) {
+        if (Number.isNaN(value)) {
+          throw new Error(`Age is not a number: ${value}.`)
+        }
+        if (value < 0 || value > 150) {
+          throw new Error(`Age out of bounds ${value}.`)
+        }
+      },
+    },
+}))
+```
+
 ### Start Ooth
 
 With the server app and the backend you can start ooth:
@@ -490,6 +515,18 @@ See [this component](https://github.com/nmaro/staart/blob/master/packages/staart
 #### Google client login
 
 See [this component](https://github.com/nmaro/staart/blob/master/packages/staart/src/components/login-google.js)
+
+#### Setting profile data
+
+With `ooth-profile` set up on the server.
+
+```js
+await oothClient.method('profile', 'update', {
+  firstName: 'John',
+  lastName: 'Smith',
+  age: 20,
+}
+```
 
 ### React
 
