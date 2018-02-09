@@ -76,7 +76,7 @@ const ooth = new Ooth({
 })
 ```
 
-otherwise initialize it like this:
+otherwise, if it is *standalone*, initialize it like this:
 
 ```js
 const Ooth = require('ooth')
