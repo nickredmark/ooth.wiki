@@ -100,7 +100,7 @@ oothMongo = new OothMongo(db, ObjectId)
 
 ### Plugins
 
-To actually be able to authenticate in some manner with ooth, you need to install a plugin. See [plugins].
+To actually be able to authenticate in some manner with ooth, you need to install a plugin. See [[plugins]].
 
 ### Start Ooth
 
@@ -297,7 +297,7 @@ await ooth.logout()
 
 ### Using plugins
 
-Check out [plugins]
+Check out [[plugins]]
 
 ### React
 
