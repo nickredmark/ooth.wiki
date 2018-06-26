@@ -95,7 +95,10 @@ You also need to add a backend to ooth to allow it to communicate with some form
 ```js
 const {MongoClient, ObjectId} = require('mongodb')
 const OothMongo = require('ooth-mongo')
-oothMongo = new OothMongo(db, ObjectId)
+
+const client = await MongoClient.connect(`${MONGO_HOST}/${MONGO_DB}`)
+const db = client.db(MONGO_DB)
+const oothMongo = new OothMongo(db, ObjectId)
 ```
 
 ### Plugins
@@ -144,6 +147,8 @@ app.use(session({
 If the client runs on another port than the api, enable cors:
 
 ```js
+const cors = require('cors')
+
 const corsMiddleware = cors({
     origin: 'http://localhost',
     credentials: true,
